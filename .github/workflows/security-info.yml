@@ -1,0 +1,34 @@
+name: Code Security Analysis
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * 0'
+
+jobs:
+  code-scan-info:
+    name: Code Scanning Information
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Display info
+      run: |
+        echo "🛡️ Code Scanning Test Repository"
+        echo "This repository contains vulnerable code for testing"
+        echo ""
+        echo "Expected vulnerability types:"
+        echo "- SQL Injection"
+        echo "- Command Injection"
+        echo "- XSS (Cross-Site Scripting)"
+        echo "- Path Traversal"
+        echo "- Weak Cryptography"
+        echo "- Hardcoded Credentials"
+        echo "- Insecure Deserialization"
+        echo "- SSRF vulnerabilities"
+        echo ""
+        echo "View alerts in: Security > Code scanning"
